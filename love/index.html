@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Celebration</title>
+
+  <link rel="shortcut icon" href="./icon.png" type="image/x-icon">
+  <link rel="stylesheet" href="main.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="heart-bg"></div>
+
+  <!-- 🌸 BACKGROUND -->
+  <div id="bg"></div>
+
+  <!-- 💖 SIDE HEART CONTAINERS -->
+  <div id="side-hearts-left"></div>
+  <div id="side-hearts-right"></div>
+
+  <!-- 💕 CENTER TITLE -->
+  <p id="center-text">HAPPY BIRTHDAY TO YOU</p>
+
+  <!-- 🎠 PHOTO CAROUSEL -->
+  <div id="drag-container">
+    <div id="spin-container">
+      <img src="./images/r1.png">
+      <img src="./images/r2.png">
+      <img src="./images/r3.png">
+      <img src="./images/r4.png">
+      <img src="./images/r5.png">
+      <img src="./images/r6.png">
+      <img src="./images/r7.png">
+      <img src="./images/r8.png">
+      <img src="./images/r9.png">
+      <img src="./images/r10.png">
+    </div>
+    <div id="ground"></div>
+  </div>
+
+  <!-- ✨ INSTRUCTION HINT -->
+  <div id="catch-hint">Catch 10 falling stars to unlock the final surprise! ✨</div>
+
+  <div class="watermark">BIRTHDAY TEMPLATE- Amarnath2007</div>
+
+
+  <!-- 🎵 MUSIC -->
+  <audio id="bgMusic" loop>
+      <source src="music/setlove.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 🔁 MAIN ROTATION SCRIPT -->
+  <script src="main.js"></script>
+
+<script>
+/* =====================================================
+   💖 SIDE FLOATING HEARTS (FINAL)
+   ===================================================== */
+
+/* 🎚️ CONTROLS */
+const HEART_INTERVAL = 1800;   // lower = more hearts
+const BASE_DURATION = 14;      // seconds
+const RANDOM_DURATION = 7;
+
+function createSideHeart(sideId) {
+  const container = document.getElementById(sideId);
+  if (!container) return;
+
+  const heart = document.createElement("div");
+  heart.className = "side-heart";
+
+  /* Random horizontal position INSIDE SIDE ZONE */
+  heart.style.left = Math.random() * 80 + "px";
+
+  /* Speed */
+  heart.style.animationDuration =
+    BASE_DURATION + Math.random() * RANDOM_DURATION + "s";
+
+  /* Size via scale (keeps heart shape perfect) */
+  const scale = Math.random() * 0.6 + 0.5; // 0.5 → 1.1
+  heart.style.transform = `rotate(45deg) scale(${scale})`;
+
+  container.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 20000);
+}
+
+/* 🚀 Start immediately */
+window.addEventListener("DOMContentLoaded", () => {
+  createSideHeart("side-hearts-left");
+  createSideHeart("side-hearts-right");
+
+  setInterval(() => createSideHeart("side-hearts-left"), HEART_INTERVAL);
+  setInterval(() => createSideHeart("side-hearts-right"), HEART_INTERVAL);
+});
+</script>
+
+  <!-- 🔊 AUDIO AUTOPLAY FIX -->
+<script>
+const music = document.getElementById("bgMusic");
+
+// ALWAYS start fresh in Index 2
+music.currentTime = 0;
+
+// Clear old saved time (from previous visits)
+localStorage.removeItem("musicTime");
+
+// Play from beginning
+music.play().catch(()=>{});
+
+// Save time continuously (for Index 3)
+setInterval(() => {
+    localStorage.setItem("musicTime", music.currentTime);
+}, 500);
+</script>
+
+
+</body>
+</html>
